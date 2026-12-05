@@ -1,6 +1,6 @@
 # Alen Trgovcevic
 
-I run a lab’s operations, manage its data and build the software it runs on. Bioinformatics engineer and full-stack builder at Aarhus University: native iOS and Android apps, production backends, ML/CV pipelines, offline LLM systems, lab infrastructure and HPC bioinformatics — designed, built and operated end to end.
+I run a lab’s operations, manage its data and build the software it runs on. Research project & data manager at Aarhus University: lab operations, research data and the software they run on — four apps in production, lab systems, ML/CV pipelines and HPC bioinformatics, designed, built and operated end to end.
 
 **4** apps in production · **2,000+** users on TankBilligt · **3** payment rails live · **2** peer-reviewed publications
 
@@ -21,13 +21,14 @@ Four in production. TankBilligt, Bliv Klar and LabCompanion on both stores, Lynk
 | [LabCompanion](https://github.com/alentrgovcevic/LabCompanion-overview) · [App Store](https://apps.apple.com/dk/app/labcompanion-lab-calculator/id6770509131) · [Google Play](https://play.google.com/store/apps/details?id=dk.ATproductions.labcompanion) | Lab calculators and protocol timers for bench scientists, on iOS and Android — Lock Screen Live Activities and iCloud sync on iOS. | SwiftUI · ActivityKit · CloudKit · Compose · Play Billing | Production |
 
 ### Lab systems & infrastructure
-The software a molecular biology section runs on, built and operated in-house.
+What a plant molecular biology section runs on, and what is being built next: its software, made in-house, and its growth facilities.
 
 | Project | What it is | Stack | Status |
 |---|---|---|---|
-| Lab server · [code (MIT template)](https://github.com/alentrgovcevic/lab_server_template) | The section’s shared web server: a map bank of 5,900+ plasmids (11,700+ map files) with bench tools — clone verification against Sanger reads, primer design, Golden Gate assembly with overhang diagnosis, Gibson assembly, BLAST — and a genome browser for any genome. Auto-deploy, and load tests that found the bottleneck; a cache then took browsing at 16 simultaneous users from 4.8 to 109 requests a second. The lab's instance is internal; the code is public as a reusable template. | FastAPI · SQLite · Docker · Caddy · Biopython | In service |
-| Sequencing databases | Scattered RNA-seq studies consolidated for the section: barley (535 samples across 19 studies, harmonised matrix for the first 8, DE contrasts, a browsable results page) and Lotus japonicus (535 samples against two reference genomes). Plus a bacterial whole-genome pipeline built for about 96 isolates, validated on the first six against earlier CheckM values. | gwf · SLURM · STAR · DESeq2 · CheckM | In progress |
-| [BREEDOME LIMS](https://github.com/alentrgovcevic/BREEDOME_LIMS) | A laboratory information system for a 4-node genome-editing facility. Ordering, oligos and personnel/permissions are built; consolidating four standalone databases into one is roughly half done. | FileMaker 2025 · RBAC · OAuth/OIDC | In build |
+| Lab server · [code (MIT template)](https://github.com/alentrgovcevic/lab_server_template) · [OpenCloning fix (merged)](https://github.com/OpenCloning/OpenCloning_backend/pull/537) | The section’s shared website for lab work, built with the people who use it. One place to find any of the section’s 5,900+ plasmids and plan the next experiment: check a clone against its sequencing result, design primers, plan an assembly, search with BLAST, browse a genome. It also hosts the RNA-seq results pages, with access set per dataset, and when someone leaves, their work passes to their supervisor instead of disappearing. Eight releases so far, many of them shaped by colleagues’ wish lists. Along the way, a fix I wrote for the open-source cloning tool OpenCloning was merged upstream. The lab’s instance is internal; the code is public as a reusable template. | FastAPI · SQLite · Docker · Caddy · Biopython | In service |
+| Sequencing databases | The group’s own sequencing experiments, together with partners’ studies and public data, gathered into one place per organism, so a new question can be checked against earlier studies instead of starting from scratch. Barley and Lotus RNA-seq, each with a register of where the studies came from and a results page researchers can explore themselves. Plus a pipeline for bacterial genomes, checked against earlier results before it is trusted. | gwf · SLURM · STAR · DESeq2 · CheckM | In progress |
+| [FileMaker LIMS + BREEDOME extension](https://github.com/alentrgovcevic/BREEDOME_LIMS) · [BREEDOME project](https://projects.au.dk/breedome) | The section’s lab records system: ordering, primers, constructs and strains, plants and seeds. Four separate FileMaker databases that have run for years, being merged into one with shared people, projects and permissions; reports are planned on top. On the same system, the BREEDOME extension is being built for three partner institutes in a shared genome-editing facility, to follow each customer order from submission to delivery, with each institute’s records kept separate. Next: a web portal where customers place their orders. | FileMaker · RBAC · WebDirect | In build |
+| Greenhouse & growth facilities | Operational responsibility for plant growth facilities: a university research greenhouse with ten climate-controlled rooms under production-grade LED lighting the research plants depend on, plus growth rooms and six growth chambers in two other buildings. When the lighting vendor went bankrupt and stopped answering, I mapped its software, found a way to make the system fully serve us without the vendor, and am now working on making it fully ours. And because the lighting system cannot tell anyone when a room goes dark, a machine of our own now watches it and sends a notification when something is wrong. | Python · LoRaWAN · Climate control · Monitoring | In service |
 
 ### AI & automation
 On-prem LLMs, local-first pipelines, autonomous agents — and the tooling around them.
@@ -50,12 +51,13 @@ HPC pipelines and rigorous, reproducible analysis.
 | [Barley Root RNA-seq](https://github.com/alentrgovcevic/barley_root_rnaseq) | RNA-seq differential expression testing whether transgenes alter the barley root response to AMF — STAR + DESeq2 interaction model. | STAR · DESeq2 · R | Production |
 
 ### Independent research
-Done on my own time. The method is the point; the subject is incidental.
+Done on my own time: questions I wanted answered, and the data to answer them.
 
 | Project | What it is | Stack | Status |
 |---|---|---|---|
-| dmi-capture | A storm-surge forecast archive that nobody else keeps: DMI holds only a day or two of ocean forecasts and publishes no history. A capture-and-evaluation pipeline on an always-on box, with questions about the data put to DMI’s scientists and their answers kept on record. | Python · scheduling · forecast verification | Ongoing |
-| aurora-watch | An aurora and cloud image classifier study with an external all-sky camera network. In a first test of 46 frames, two raters agreed on 97.8 % yet κ was only 0.657, because chance agreement was already 93.7 %. Solar geometry from scratch, matching the camera’s overlay to 0.007° in elevation. | Python · computer vision · inter-rater statistics | Research |
+| parcel-pipeline | Denmark publishes the outline of every farm field and the crop declared on it each year, free and with no conditions on use. Paired with free Sentinel satellite imagery, that is a nationwide labelled dataset few countries have. The goal: a satellite time series for every field, as a base for learning crop classification and for sharing data and results with researchers. The field data is loaded; the satellite side is being built one tile at a time. | Python · PostGIS · Sentinel-1/2 · STAC | In progress |
+| dmi-capture | The Danish Meteorological Institute publishes storm-surge forecasts but keeps only a day or two of them, so nobody can look back and ask how good they were. The idea: capture every forecast as it is issued, build the history nobody else keeps, and score the forecasts against what the tide gauges actually measured, with DMI’s scientists answering questions about the data along the way. | Python · scheduling · forecast verification | Ongoing |
+| aurora-watch | Can a model tell aurora from cloud in an all-sky camera’s night images? The goal is a classifier trained on frames from an external camera network. The first step is the unglamorous one: checking whether two people even agree on the labels, because a model can only be as good as what it learns from. | Python · computer vision · inter-rater statistics | Research |
 
 ### Systems & security
 
