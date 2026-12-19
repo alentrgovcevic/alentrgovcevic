@@ -2,7 +2,7 @@
 
 I run a lab’s operations, manage its data and build the software it runs on. Laboratory & research data manager at Aarhus University: lab operations, research data and the software they run on — four apps in production, lab systems, ML/CV pipelines and HPC bioinformatics, designed, built and operated end to end.
 
-**4** apps in production · **2,000+** users on TankBilligt · **3** payment rails live · **2** peer-reviewed publications
+**~70**-person section, run day to day · **50M DKK** consortium coordinated · **4** in-house lab systems · **4** apps in production
 
 Portfolio: [alentrgovcevic.github.io](https://alentrgovcevic.github.io/) · [LinkedIn](https://www.linkedin.com/in/alen-trgovcevic/) · [ORCID 0000-0001-7709-6803](https://orcid.org/0000-0001-7709-6803)
 
